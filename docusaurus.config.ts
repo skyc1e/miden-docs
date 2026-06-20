@@ -87,6 +87,57 @@ const config: Config = {
     [
       "@docusaurus/plugin-client-redirects",
       {
+        // ===== TEMPORARY broken-link stopgaps (added 2026-06-20) =====
+        // These `from` paths are 404s emitted by INGESTED upstream docs that use
+        // root-absolute internal links and lose their mount prefix once ingested
+        // under docs.miden.xyz. The permanent fix is relative links in the SOURCE
+        // repos (0xMiden/node, 0xMiden/tutorials, 0xMiden/miden-vm) — remove these
+        // redirects once those land. Every `to` is validated by the plugin at build.
+        // See PR description for the full upstream punch list.
+        redirects: [
+          // 0xMiden/node — full-node / network-operator / rpc sections (v0.15/`next` only).
+          // Source links are root-absolute (e.g. href="/full-node/installation").
+          { from: "/full-node/", to: "/next/reference/node/full-node/" },
+          { from: "/full-node/installation", to: "/next/reference/node/full-node/installation" },
+          { from: "/full-node/quick-start", to: "/next/reference/node/full-node/quick-start" },
+          { from: "/network-operator/overview", to: "/next/reference/node/network-operator/overview" },
+          { from: "/network-operator/installation", to: "/next/reference/node/network-operator/installation" },
+          { from: "/network-operator/bootstrap-and-genesis", to: "/next/reference/node/network-operator/bootstrap-and-genesis" },
+          { from: "/network-operator/recovery", to: "/next/reference/node/network-operator/recovery" },
+          { from: "/network-operator/sequencer", to: "/next/reference/node/network-operator/sequencer" },
+          { from: "/local-network-development", to: "/next/reference/node/local-network-development" },
+          { from: "/rpc", to: "/next/reference/node/rpc/" },
+          { from: "/rpc/errors-and-limits", to: "/next/reference/node/rpc/errors-and-limits" },
+          { from: "/rpc/public-api", to: "/next/reference/node/rpc/public-api" },
+          { from: "/rpc/subscriptions", to: "/next/reference/node/rpc/subscriptions" },
+          { from: "/official-network-urls", to: "/next/reference/node/official-network-urls" },
+          // 0xMiden/tutorials — miden-bank index links to "miden-bank/<page>" (relative),
+          // doubling the path segment. Affects both the released and `next` versions.
+          { from: "/builder/tutorials/miden-bank/miden-bank/project-setup", to: "/builder/tutorials/miden-bank/project-setup" },
+          { from: "/builder/tutorials/miden-bank/miden-bank/account-components", to: "/builder/tutorials/miden-bank/account-components" },
+          { from: "/builder/tutorials/miden-bank/miden-bank/constants-constraints", to: "/builder/tutorials/miden-bank/constants-constraints" },
+          { from: "/builder/tutorials/miden-bank/miden-bank/asset-management", to: "/builder/tutorials/miden-bank/asset-management" },
+          { from: "/builder/tutorials/miden-bank/miden-bank/note-scripts", to: "/builder/tutorials/miden-bank/note-scripts" },
+          { from: "/builder/tutorials/miden-bank/miden-bank/cross-component-calls", to: "/builder/tutorials/miden-bank/cross-component-calls" },
+          { from: "/builder/tutorials/miden-bank/miden-bank/transaction-scripts", to: "/builder/tutorials/miden-bank/transaction-scripts" },
+          { from: "/builder/tutorials/miden-bank/miden-bank/output-notes", to: "/builder/tutorials/miden-bank/output-notes" },
+          { from: "/builder/tutorials/miden-bank/miden-bank/complete-flows", to: "/builder/tutorials/miden-bank/complete-flows" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/project-setup", to: "/next/builder/tutorials/miden-bank/project-setup" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/account-components", to: "/next/builder/tutorials/miden-bank/account-components" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/constants-constraints", to: "/next/builder/tutorials/miden-bank/constants-constraints" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/asset-management", to: "/next/builder/tutorials/miden-bank/asset-management" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/note-scripts", to: "/next/builder/tutorials/miden-bank/note-scripts" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/cross-component-calls", to: "/next/builder/tutorials/miden-bank/cross-component-calls" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/transaction-scripts", to: "/next/builder/tutorials/miden-bank/transaction-scripts" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/output-notes", to: "/next/builder/tutorials/miden-bank/output-notes" },
+          { from: "/next/builder/tutorials/miden-bank/miden-bank/complete-flows", to: "/next/builder/tutorials/miden-bank/complete-flows" },
+          // 0xMiden/tutorials — recipes/rust/create_deploy_tutorial links "../miden_node_setup.md"
+          // at the wrong depth (the page lives one level up, without recipes/).
+          { from: "/builder/tutorials/recipes/miden_node_setup.md", to: "/builder/tutorials/miden_node_setup" },
+          { from: "/next/builder/tutorials/recipes/miden_node_setup.md", to: "/next/builder/tutorials/miden_node_setup" },
+          // 0xMiden/miden-vm — core_lib word page linked root-absolute as /user_docs/libcore/word.
+          { from: "/user_docs/libcore/word", to: "/reference/miden-vm/user_docs/core_lib/word" },
+        ],
         // Use createRedirects for v0.12 → v0.13 path migrations
         // This ensures redirects are only created for paths that exist
         createRedirects(existingPath: string) {
